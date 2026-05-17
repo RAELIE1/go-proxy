@@ -2,6 +2,7 @@ package proxy
 
 import (
 	"bytes"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -64,8 +65,15 @@ func ProxyHandler(c *fiber.Ctx) error {
 	templates.GenerateHeadersForUrl(req, targetUrlParsed, originParam)
 
 	if headersJson := c.Query("headers"); headersJson != "" {
+		// Support both plain JSON and base64-encoded JSON (sent by the frontend)
+		var decoded []byte
+		if b64, err := base64.StdEncoding.DecodeString(headersJson); err == nil {
+			decoded = b64
+		} else {
+			decoded = []byte(headersJson)
+		}
 		var customHeaders map[string]string
-		if err := json.Unmarshal([]byte(headersJson), &customHeaders); err == nil {
+		if err := json.Unmarshal(decoded, &customHeaders); err == nil {
 			for k, v := range customHeaders {
 				req.Header.Set(k, v)
 			}

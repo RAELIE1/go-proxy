@@ -20,8 +20,11 @@ func GetValidOrigin(c *fiber.Ctx) string {
 				return origin
 			}
 		}
+		// Origin header present but not in allowlist — return empty (will be blocked)
+		return ""
 	}
 
+	// No Origin header — check Referer instead
 	referer := c.Get("Referer")
 	if referer != "" {
 		for _, o := range config.ALLOWED_ORIGIN {
@@ -31,7 +34,9 @@ func GetValidOrigin(c *fiber.Ctx) string {
 		}
 	}
 
-	return ""
+	// No Origin and no matching Referer — allow through with wildcard
+	// (direct server-side fetches, curl, canvas subtitle XHR without Origin)
+	return "*"
 }
 
 func SetCorsHeaders(c *fiber.Ctx, origin string) {

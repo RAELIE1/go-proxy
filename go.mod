@@ -5,7 +5,6 @@ go 1.26.1
 require (
 	github.com/gofiber/fiber/v2 v2.52.13
 	github.com/joho/godotenv v1.5.1
-	github.com/valyala/fasthttp v1.71.0
 )
 
 require (
@@ -17,5 +16,6 @@ require (
 	github.com/mattn/go-runewidth v0.0.16 // indirect
 	github.com/rivo/uniseg v0.2.0 // indirect
 	github.com/valyala/bytebufferpool v1.0.0 // indirect
+	github.com/valyala/fasthttp v1.71.0 // indirect
 	golang.org/x/sys v0.41.0 // indirect
 )

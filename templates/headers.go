@@ -80,6 +80,17 @@ func init() {
 			origin:   "https://megaplay.buzz/",
 			referer:  "https://megaplay.buzz/",
 		},
+		// Miruro subtitle/stream CDNs
+		{
+			suffixes: []string{"lostproject.club", "cinewave2.site"},
+			origin:   "https://megaplay.buzz",
+			referer:  "https://megaplay.buzz/",
+		},
+		{
+			suffixes: []string{"watching.onl", "anime-dunya.com", "fs3.anime-dunya.com"},
+			origin:   "https://vidwish.live",
+			referer:  "https://vidwish.live/",
+		},
 		{
 			suffixes: []string{".cloudfront.net"},
 			origin:   "https://d2zihajmogu5jn.cloudfront.net",
