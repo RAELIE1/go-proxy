@@ -1,4 +1,4 @@
-# ORIGINALLY MADE BY C:\Users\enfan\goproxy
+# ORIGINALLY MADE BY [madss-bin](https://github.com/madss-bin/goproxy)
 
 ## Route
 
